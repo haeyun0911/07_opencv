@@ -25,6 +25,22 @@ ret, label, center = cv2.kmeans(data, K, None, criteria, 10, cv2.KMEANS_RANDOM_C
 center = np.uint8(center)
 print("중심 색상값:", center)
 
+counts = np.bincount(label.flatten())
+ratios = counts/counts.sum()*100
+
+print("대표 색상(BGR)및 비율:")
+for i, (color, ratio) in enumerate(zip(center, ratios)):
+    print(f"Cluster {i}: Color={tuple(color)}, Ratio={ratio:.2f}%")
+
+# Matplotlib 막대그래프 시각화
+colors_rgb = [color[::-1] / 255 for color in center]  # BGR → RGB, 0~1 범위
+plt.figure(figsize=(8, 4))
+bars = plt.bar(range(K), ratios, color=colors_rgb)
+plt.xticks(range(K), [f"C{i}" for i in range(K)])
+plt.ylabel("Percentage (%)")
+plt.title("Color Distribution")
+plt.show()
+
 # 각 레이블에 해당하는 중심값으로 픽셀 값 선택
 res = center[label.flatten()]
 res = res.reshape(img2.shape)
