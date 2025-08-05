@@ -6,11 +6,10 @@ K = 8
 img = cv2.imread('../img/load_line.jpg')
 height, width, _ = img.shape
 
-print("원본 크기:", img.shape)
 
 # 절반 크기로 줄이기
 img2 = cv2.resize(img, (int(width * 0.5), int(height * 0.5)))
-print("축소 크기:", img2.shape)
+
 
 # K-means 데이터 준비 (img2 사용)
 data = img2.reshape((-1, 3)).astype(np.float32)
@@ -23,7 +22,6 @@ ret, label, center = cv2.kmeans(data, K, None, criteria, 10, cv2.KMEANS_RANDOM_C
 
 # 중심값을 정수형으로 변환
 center = np.uint8(center)
-print("중심 색상값:", center)
 
 counts = np.bincount(label.flatten())
 ratios = counts/counts.sum()*100
