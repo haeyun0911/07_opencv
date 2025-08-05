@@ -39,6 +39,10 @@ bars = plt.bar(range(K), ratios, color=colors_rgb)
 plt.xticks(range(K), [f"C{i}" for i in range(K)])
 plt.ylabel("Percentage (%)")
 plt.title("Color Distribution")
+
+for bar in bars:
+    height = bar.get_height()
+    plt.text(bar.get_x() + bar.get_width()/2.0, height, f'{height:.2f}%', ha='center', va='bottom')
 plt.show()
 
 # 각 레이블에 해당하는 중심값으로 픽셀 값 선택
